@@ -1,0 +1,31 @@
+[project]
+name = "demo-persons"
+version = "0.1"
+description = "persons for the DJP demo"
+readme = "README.md"
+authors = [{name = "Russ Ferriday"}]
+license = "Apache-2.0"
+classifiers = []
+dependencies = [
+    "django",
+    "djp",
+]
+
+[project.urls]
+Homepage = "https://github.com/topiaruss/demo-persons"
+Changelog = "https://github.com/topiaruss/demo-persons/releases"
+Issues = "https://github.com/topiaruss/demo-persons/issues"
+CI = "https://github.com/topiaruss/demo-persons/actions"
+
+[project.entry-points.djp]
+demo_persons = "demo_persons"
+
+[tool.setuptools.package-data]
+"*" = ["*.html", "*.js", "*.css"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-django"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.test_project.settings"
+pythonpath = ["."]

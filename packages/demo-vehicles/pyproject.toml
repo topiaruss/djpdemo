@@ -1,0 +1,33 @@
+[project]
+name = "demo-vehicles"
+version = "0.1"
+description = "Vehicles for the DJP demo project"
+readme = "README.md"
+authors = [{name = "Russ Ferriday"}]
+license = "Apache-2.0"
+classifiers = []
+dependencies = [
+    "django",
+    "djp",
+    "pytest>=8.4.1",
+    "pytest-django>=4.11.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/topiaruss/demo-vehicles"
+Changelog = "https://github.com/topiaruss/demo-vehicles/releases"
+Issues = "https://github.com/topiaruss/demo-vehicles/issues"
+CI = "https://github.com/topiaruss/demo-vehicles/actions"
+
+[project.entry-points.djp]
+demo_vehicles = "demo_vehicles"
+
+[tool.setuptools.package-data]
+"*" = ["*.html", "*.js", "*.css"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-django"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.test_project.settings"
+pythonpath = ["."]

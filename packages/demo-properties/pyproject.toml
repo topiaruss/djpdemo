@@ -1,0 +1,31 @@
+[project]
+name = "demo-properties"
+version = "0.1"
+description = "demo property classes for the DJP demo"
+readme = "README.md"
+authors = [{name = "Russ Ferriday"}]
+license = "Apache-2.0"
+classifiers = []
+dependencies = [
+    "django",
+    "djp",
+]
+
+[project.urls]
+Homepage = "https://github.com/topiaruss/demo-properties"
+Changelog = "https://github.com/topiaruss/demo-properties/releases"
+Issues = "https://github.com/topiaruss/demo-properties/issues"
+CI = "https://github.com/topiaruss/demo-properties/actions"
+
+[project.entry-points.djp]
+demo_properties = "demo_properties"
+
+[tool.setuptools.package-data]
+"*" = ["*.html", "*.js", "*.css"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-django"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.test_project.settings"
+pythonpath = ["."]

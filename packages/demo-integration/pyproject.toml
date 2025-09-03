@@ -1,0 +1,19 @@
+[project]
+name = "demo-integration"
+version = "0.1"
+description = "Integration testing and demonstration for demo packages"
+readme = "README.md"
+authors = [{name = "Russ Ferriday"}]
+license = "Apache-2.0"
+classifiers = []
+dependencies = [
+    "django",
+    "djp",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-django"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.test_project.settings"
+pythonpath = ["."]
